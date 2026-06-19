@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Restaurant - Nhà Hàng Ẩm Thực</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <h1>🍽️ Delicious</h1>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="#home" onclick="scrollToSection('home')">Trang Chủ</a></li>
+                        <li><a href="#menu" onclick="scrollToSection('menu')">Thực Đơn</a></li>
+                        <li><a href="#booking" onclick="scrollToSection('booking')">Đặt Bàn</a></li>
+                        <li><a href="#about" onclick="scrollToSection('about')">Giới Thiệu</a></li>
+                        <li><a href="#contact" onclick="scrollToSection('contact')">Liên Hệ</a></li>
+                    </ul>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Chào Mừng Đến Delicious</h2>
+            <p>Khám phá những hương vị tuyệt vời từ ẩm thực thế giới</p>
+            <button class="btn btn-primary" onclick="scrollToSection('booking')">Đặt Bàn Ngay</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Về Chúng Tôi</h2>
+                    <p>Delicious là một nhà hàng hàng đầu với hơn 10 năm phục vụ khách hàng. Chúng tôi cung cấp những
+                        món ăn tươi ngon từ các đầu bếp tài năng.</p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <span class="feature-icon">⭐</span>
+                            <p>Chất Lượng Cao</p>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">👨‍🍳</span>
+                            <p>Đầu Bếp Chuyên</p>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎯</span>
+                            <p>Phục Vụ Tốt</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="placeholder-image">🍕🍔🍜</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Thực Đơn Của Chúng Tôi</h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" onclick="filterMenu('all')">Tất Cả</button>
+                <button class="filter-btn" onclick="filterMenu('appetizers')">Khai Vị</button>
+                <button class="filter-btn" onclick="filterMenu('main')">Món Chính</button>
+                <button class="filter-btn" onclick="filterMenu('desserts')">Tráng Miệng</button>
+                <button class="filter-btn" onclick="filterMenu('drinks')">Đồ Uống</button>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2>Đặt Bàn</h2>
+            <form class="booking-form" onsubmit="submitBooking(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Tên của bạn *</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số Điện Thoại *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Ngày *</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Giờ *</label>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guests">Số Khách *</label>
+                        <select id="guests" required>
+                            <option value="">Chọn số khách</option>
+                            <option value="1">1 Người</option>
+                            <option value="2">2 Người</option>
+                            <option value="3">3 Người</option>
+                            <option value="4">4 Người</option>
+                            <option value="5">5 Người</option>
+                            <option value="6">6 Người</option>
+                            <option value="7">7 Người</option>
+                            <option value="8">8 Người</option>
+                            <option value="9">9 Người</option>
+                            <option value="10">10+ Người</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="table">Loại Bàn *</label>
+                        <select id="table" required>
+                            <option value="">Chọn loại bàn</option>
+                            <option value="standard">Bàn Thường</option>
+                            <option value="vip">Bàn VIP</option>
+                            <option value="outdoor">Ngoài Trời</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Ghi Chú (Tùy Chọn)</label>
+                    <textarea id="message" rows="4" placeholder="Nhập yêu cầu đặc biệt..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Xác Nhận Đặt Bàn</button>
+            </form>
+            <div id="bookingMessage" class="message"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Liên Hệ Chúng Tôi</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Địa Chỉ</h3>
+                    <p>123 Đường Ẩm Thực, Quận 1, Thành phố Hồ Chí Minh</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Điện Thoại</h3>
+                    <p>(+84) 28 3800 8888</p>
+                </div>
+                <div class="contact-item">
+                    <h3>⏰ Giờ Mở Cửa</h3>
+                    <p>Thứ Hai - Chủ Nhật: 11:00 - 23:00</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p>info@delicious.vn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Delicious Restaurant. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" class="social-icon">f</a>
+                <a href="#" class="social-icon">📘</a>
+                <a href="#" class="social-icon">🐦</a>
+                <a href="#" class="social-icon">📷</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
